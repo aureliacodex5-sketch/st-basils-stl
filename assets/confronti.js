@@ -39,8 +39,8 @@ for (const link of document.querySelectorAll('.version-link')) {
     const showPrevious = image.src === latest;
     image.src = showPrevious ? previous : latest;
     enlarge.href = image.src;
-    label.textContent = showPrevious ? 'STL precedente' : 'STL aggiornato';
-    link.textContent = showPrevious ? 'Vedi aggiornato' : 'Vedi precedente';
+    label.textContent = showPrevious ? 'Previous STL' : 'Revised STL';
+    link.textContent = showPrevious ? 'Show revised' : 'Show previous';
     link.href = showPrevious ? latest : previous;
   });
 }

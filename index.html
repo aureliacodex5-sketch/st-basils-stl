@@ -1,106 +1,151 @@
 <!doctype html>
-<html lang="it">
+<html lang="en">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f5f4ef">
-  <title>San Basilio · Modello 3D interattivo in scala 1:400</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>St. Basil’s Cathedral · STL Archive</title>
+  <meta name="description" content="Explore a 1:400 model of St. Basil’s Cathedral in 3D. Separate 40 sections, browse the reference photographs and see how the architecture translates to a print.">
+  <meta name="theme-color" content="#191817">
+  <link rel="icon" href="assets/emblem.svg" type="image/svg+xml">
   <link rel="canonical" href="https://aureliacodex5-sketch.github.io/st-basils-stl/">
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="St. Basil’s Cathedral · Interactive 3D model">
-  <meta property="og:description" content="Explore the cathedral at 1:400 scale, separate 40 sections and compare the domes with reference photos.">
-  <meta property="og:image" content="https://aureliacodex5-sketch.github.io/st-basils-stl/assets/anteprima.webp">
   <meta property="og:url" content="https://aureliacodex5-sketch.github.io/st-basils-stl/">
-  <meta name="description" content="Esplora la cattedrale di San Basilio in scala 1:400. Isola torri e cupole, controlla il wireframe e apri il modello esploso.">
-  <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="assets/studio.css?v=c4f60aec">
-  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
-  <script type="module" src="assets/studio.js?v=c4f60aec"></script>
-  <script type="module" src="assets/downloads.js"></script>
+  <meta property="og:title" content="St. Basil’s Cathedral · STL Archive">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="Explore a 1:400 model of St. Basil’s Cathedral in 3D. Separate 40 sections, browse the reference photographs and see how the architecture translates to a print.">
+  <meta property="og:image" content="https://aureliacodex5-sketch.github.io/st-basils-stl/assets/photos/03-gallerie-e-campanile.jpg">
+  <meta property="og:image:alt" content="St. Basil’s Cathedral and the bell tower at night">
+  <link rel="preload" href="assets/font/InstrumentSerif.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    // Keep old links to the viewer working after the catalogue became the home page.
+    const query = new URLSearchParams(location.search);
+    if (['vista','asset','isola','separazione','wireframe','materiale','piatto'].some(key => query.has(key))) {
+      location.replace('model.html' + location.search + location.hash);
+    }
+  </script>
+  <script defer src="assets/catalog.js"></script>
+  <link rel="stylesheet" href="assets/archive.css">
+  <script src="assets/navigation.js" defer></script>
+  <script type="module" src="assets/downloads.js?v=2"></script>
 </head>
-<body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2.8 9 5v8.4l-9 5-9-5V7.8z M3.3 7.9 12 13l8.7-5.1M12 13v8"/></symbol>
-    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
-    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
-    <symbol id="i-grid" viewBox="0 0 24 24"><path d="m12 3 9 16H3z M7.5 11h9M7.5 11l4.5 8 4.5-8M12 3v0"/></symbol>
-    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3"/><path d="m15.4 15.4 5 5"/></symbol>
-    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.4"/></symbol>
-    <symbol id="i-isola" viewBox="0 0 24 24"><path d="M9 3H4v5m11-5h5v5M4 16v5h5m6 0h5v-5m-8-9 4.5 2.5v5L12 17l-4.5-2.5v-5z"/></symbol>
-    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.7"/></symbol>
-    <symbol id="i-top" viewBox="0 0 24 24"><path d="m12 12 8.5 4.8-8.5 4.5-8.5-4.5zM12 2v7m-3-3 3 3 3-3"/></symbol>
-    <symbol id="i-wire" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10m-9-5 9-15 9 15"/></symbol>
-    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4.6 9.3c1.7-1.6 4.4-2.5 7.4-2.5 5 0 9 2.3 9 5.2s-4 5.2-9 5.2-9-2.3-9-5.2m1.5-6v3.8H8"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
-  </svg>
-  <main>
-    <header class="masthead">
-      <div><h1>San Basilio</h1>
-        <p class="location"><svg><use href="#i-pin"/></svg>Piazza Rossa, Mosca<span class="meta-sep"></span>Scala 1:400</p>
+<body class="home">
+<a href="#main" class="skip-main">Skip to content</a>
+<header class="site-head" id="top-of-page">
+  <div class="shell head-row">
+    <a class="wordmark" href="./"><img src="assets/emblem.svg" width="32" height="36" alt="">STL Archive</a>
+    <button class="menu-button" aria-expanded="false" aria-controls="primary" type="button">Menu <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    <nav id="primary" aria-label="Main"><a data-section="overview" href="./" aria-current="page">Overview</a><a data-section="photos" href="./#photos">Photos</a><a data-section="viewer" href="model.html">3D viewer</a><a data-section="compare" href="confronti.html">Comparisons</a><a data-section="files" href="./#print-files"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Print files</a></nav>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="name">
+    <div class="cover"><img fetchpriority="high" src="assets/photos/03-gallerie-e-campanile.jpg" width="1280" height="1213" alt="St. Basil’s Cathedral and the illuminated bell tower at night"></div>
+    <div class="shell hero-body">
+      <div class="hero-copy">
+        <p class="overline">Red Square &nbsp; / &nbsp; Moscow</p>
+        <h1 id="name">St. Basil’s <br>Cathedral</h1>
+        <p class="intro">Explore a 1:400 scale model, from the covered stairways to the spiral ribs of the domes.</p>
+        <div class="hero-actions"><a class="action" href="model.html"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z M3 7l9 5 9-5 M12 12v10 M7.5 4.5l9 5"/></svg>Explore in 3D</a><a class="text-action" href="model.html?vista=esploso">Exploded view <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
       </div>
-      <nav class="masthead-actions" aria-label="Modello ad alta risoluzione e file di stampa">
-        <a class="compare-main" data-file="./" hidden target="_blank" rel="noopener noreferrer">Alta risoluzione ↗</a>
-        <a class="compare-main" data-file="san-basilio-croci-separate.zip" hidden download referrerpolicy="no-referrer">Kit con croci separate</a>
-        <a class="download-main" data-file="san-basilio.stl" hidden download referrerpolicy="no-referrer"><svg><use href="#i-down"/></svg>Scarica STL completo</a>
-      </nav>
-      <p class="availability" id="availability"></p>
-    </header>
-    <nav class="review-links" aria-label="Confronti del modello">
-      <span>Confronti</span>
-      <a href="confronti.html#base-campanile">Basamento e cella del campanile</a>
-      <a href="confronti.html#campanile">Abbaini del campanile · prima e dopo</a>
-      <a href="confronti.html#revisione-generale">Revisione d’insieme</a>
-      <a href="confronti.html#tenda-centrale">Torre centrale · prima e dopo</a>
-      <a href="confronti.html#cupola-sud">Cupola sud · foto e revisioni</a>
-      <a href="confronti.html#stl-scaricato">Il nostro STL e quello scaricato</a>
-      <a href="confronti.html#croci">Montaggio delle croci</a>
-    </nav>
-    <div class="workspace">
-      <section class="viewer" aria-label="Visore 3D">
-        <div class="bar">
-          <div class="segmented" aria-label="Configurazione">
-            <button type="button" id="montato" aria-pressed="true" disabled><svg><use href="#i-cube"/></svg>Montato</button>
-            <button type="button" id="esploso" aria-pressed="false" disabled><svg><use href="#i-layers"/></svg>Esploso</button>
-          </div>
-          <div class="tools">
-            <button type="button" id="plate" aria-label="Piatto di stampa" aria-pressed="true" disabled>Piatto</button>
-            <button type="button" id="wire" aria-pressed="false" disabled><svg><use href="#i-wire"/></svg>Wireframe</button>
-            <button type="button" id="top" title="Vista dall’alto" aria-label="Vista dall’alto" disabled><svg><use href="#i-top"/></svg></button>
-            <button type="button" id="fit" title="Inquadra" aria-label="Inquadra" disabled><svg><use href="#i-fit"/></svg></button>
-          </div>
-        </div>
-        <div class="stage">
-          <img class="poster" id="poster" src="assets/anteprima.webp?v=c4f60aec" alt="Vista da sud-est della cattedrale" width="650" height="650">
-          <canvas id="model" tabindex="0" aria-label="Cattedrale in 3D. Frecce per ruotare, più e meno per lo zoom."></canvas>
-          <div id="status" role="status">Caricamento del modello…</div>
-          <div class="stage-bottom">
-            <div class="appearance" aria-label="Aspetto del modello"><button id="colori" aria-pressed="true" title="Colorazione indicativa per riconoscere le parti" disabled><i class="swatch color"></i>Colori</button><button id="resina" aria-pressed="false" disabled><i class="swatch clay"></i>Resina</button></div>
-            <div class="zoom"><button id="minus" aria-label="Riduci zoom" disabled>−</button><button id="plus" aria-label="Aumenta zoom" disabled>+</button></div>
-          </div>
-        </div>
-        <div class="plate-readout" id="plate-readout" hidden>
-          <div><strong>Saturn 4 Ultra 16K</strong><span>211,68 × 118,37 mm · griglia 10 mm</span></div>
-          <div><strong id="footprint"></strong><span id="clearance"></span></div>
-        </div>
-        <div class="view-footer"><span><svg><use href="#i-turn"/></svg>Trascina per ruotare · Tocca per selezionare</span><button id="info" type="button" aria-label="Informazioni sul modello"><svg><use href="#i-info"/></svg><span>Modello</span></button></div>
-      </section>
-      <aside class="inspector" aria-label="Ispezione dei componenti">
-        <div class="inspect-head"><h2>Componenti</h2><span id="amount" class="count"></span></div>
-        <label class="sr" for="find">Cerca un componente</label><div class="search"><svg><use href="#i-search"/></svg><input id="find" type="search" placeholder="Cerca un componente" disabled></div>
-        <div id="catalog" aria-label="Elenco dei componenti"></div>
-        <section class="selection" aria-live="polite">
-          <div class="selection-top"><h3 id="selected">Modello completo</h3><button id="clear" title="Deseleziona" aria-label="Deseleziona" hidden>×</button></div>
-          <p id="description">Seleziona un elemento dall’elenco o dal modello.</p>
-          <p id="dimensions" hidden></p>
-          <a id="photo-compare" hidden>Confronta con la fotografia</a>
-          <div class="part-actions"><button type="button" id="isolate" aria-pressed="false" disabled><svg><use href="#i-isola"/></svg><span>Isola</span></button>
-          <button type="button" id="asset-download" disabled><svg><use href="#i-down"/></svg>STL componente</button></div>
-        </section>
-        <div class="separation"><label for="spread">Separazione <output id="percent" for="spread">0%</output></label><input id="spread" type="range" min="0" max="100" step="1" value="0" disabled></div>
-      </aside>
+      <a class="byline" href="#photo-3">Diego Delso &nbsp;·&nbsp; CC BY-SA 4.0</a>
     </div>
-    <dialog id="about"><div class="dialog-head"><h2>Modello in scala 1:400</h2><button id="close" aria-label="Chiudi">×</button></div><p>La cattedrale misura 120,3 × 104,3 × 147,5 mm. Lo STL completo è un monoblocco di 1.396.332 triangoli.</p><p>Il visore usa un’anteprima alleggerita in 40 sezioni. Le misure e i conteggi dei triangoli si riferiscono ai file originali. I colori sono indicativi. La veduta a colori comprende il dipinto sulla parete sud del campanile. <a href="confronti.html#base-campanile">Fotografia e crediti</a>. Gli STL sono monocromatici e i componenti hanno superfici di taglio piane.</p><p>Il piatto mostra l’area utile con il modello verticale, centrato e privo di supporti. L’altezza utile è 220 mm. <a href="https://global.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer">Specifiche ELEGOO</a></p><p>Nel kit da montare, il corpo ha undici sedi. Le undici croci sono già distese su un piatto separato.</p><a data-file="san-basilio.stl" hidden download referrerpolicy="no-referrer">Scarica il monoblocco</a> <a data-file="san-basilio-croci-separate.zip" hidden download referrerpolicy="no-referrer">Scarica il kit</a></dialog>
-    <noscript>Attiva JavaScript per esplorare i componenti e vedere i download disponibili.</noscript>
-  </main>
-</body>
-</html>
+  </section>
+  <div class="measure-band"><dl class="shell measures">
+    <div><dt>Scale</dt><dd>1:400</dd></div><div><dt>Width</dt><dd>120.3 <small>mm</small></dd></div>
+    <div><dt>Depth</dt><dd>104.3 <small>mm</small></dd></div><div><dt>Height</dt><dd>147.5 <small>mm</small></dd></div>
+  </dl></div>
+  <section class="shell gallery" id="photos" aria-labelledby="gallery-title">
+    <div class="section-title"><h2 id="gallery-title">Reference photos</h2><span class="tally" aria-live="polite">11 photos</span></div>
+    <div class="filters" role="group" aria-label="Filter photos by subject" hidden>
+      <button type="button" aria-pressed="true" data-filter="All">All <span>11</span></button><button type="button" aria-pressed="false" data-filter="Exterior">Exterior <span>3</span></button><button type="button" aria-pressed="false" data-filter="Domes">Domes <span>3</span></button><button type="button" aria-pressed="false" data-filter="Porches">Porches <span>2</span></button><button type="button" aria-pressed="false" data-filter="Bell tower">Bell tower <span>3</span></button>
+    </div>
+    <div class="photos">
+    <article data-category="Exterior" id="photo-1">
+      <a class="shot" href="assets/photos/01-lato-cremlino.jpg" aria-label="Enlarge from the kremlin side"><img src="assets/photos/01-lato-cremlino.jpg" width="1280" height="1531" alt="Blue and red domes above the twin western porches." loading="lazy" decoding="async" style="object-position:50% 42%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Exterior</span><a href="confronti.html#revisione-generale" aria-label="Compare from the kremlin side with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>From the Kremlin side</h3><p>The two stair porches frame the base. Follow the blue striped dome up to the central spire to see how the towers overlap.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Moscow_July_2011-4a.jpg" rel="external">Alvesgaspar, 2011</a> · <a href="https://creativecommons.org/licenses/by-sa/3.0" rel="license">CC BY-SA 3.0</a></small>
+    </article>
+    <article data-category="Domes" id="photo-8">
+      <a class="shot" href="assets/photos/08-rilievi-cupole.jpg" aria-label="Enlarge diamond relief"><img src="assets/photos/08-rilievi-cupole.jpg" width="1280" height="854" alt="Raised gold and green diamonds on the southwest dome." loading="lazy" decoding="async" style="object-position:50% 53%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Domes</span><a href="confronti.html#cupola-sud-ovest" aria-label="Compare diamond relief with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>Diamond relief</h3><p>The diamond tips stand clear of the surface. The rows tighten as they approach the neck of the southwest dome.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Colourful_domes_at_Saint_Basil%27s_Cathedral_(19775630150).jpg" rel="external">Jorge Láscar, 2014</a> · <a href="https://creativecommons.org/licenses/by/2.0" rel="license">CC BY 2.0</a></small>
+    </article>
+    <article data-category="Porches" id="photo-5">
+      <a class="shot" href="assets/photos/05-scale-coperte.jpg" aria-label="Enlarge the covered stairs"><img src="assets/photos/05-scale-coperte.jpg" width="1280" height="1353" alt="Illuminated stairs and arches beneath three domes." loading="lazy" decoding="async" style="object-position:50% 72%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Porches</span><a href="confronti.html#portici" aria-label="Compare the covered stairs with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>The covered stairs</h3><p>The line of arches climbs with the stairs. The little pyramidal roofs give each landing its own silhouette.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Catedral_de_San_Basilio,_Mosc%C3%BA,_Rusia,_2016-10-03,_DD_07-08_HDR.jpg" rel="external">Diego Delso, 2016</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license">CC BY-SA 4.0</a></small>
+    </article>
+    <article data-category="Domes" id="photo-4">
+      <a class="shot" href="assets/photos/04-viste-dai-portici-commerciali.jpg" aria-label="Enlarge the east dome"><img src="assets/photos/04-viste-dai-portici-commerciali.jpg" width="1280" height="992" alt="Green spiral bands beside a blue striped dome." loading="lazy" decoding="async" style="object-position:50% 50%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Domes</span><a href="confronti.html#cupola-est" aria-label="Compare the east dome with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>The east dome</h3><p>The view from the Middle Trading Rows shows the green and ivory bands winding up from the base of the dome.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Moscow_-_2025_-_St._Basil%27s_Cathedral_from_Middle_Trade_Rows.jpg" rel="external">Юрий Д.К., 2025</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="license">CC BY 4.0</a></small>
+    </article>
+    <article data-category="Bell tower" id="photo-9">
+      <a class="shot" href="assets/photos/09-campanile.jpg" aria-label="Enlarge three tiers of dormers"><img src="assets/photos/09-campanile.jpg" width="1164" height="1800" alt="Rows of dormers on the steep green roof of the bell tower." loading="lazy" decoding="async" style="object-position:50% 46%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Bell tower</span><a href="confronti.html#campanile" aria-label="Compare three tiers of dormers with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>Three tiers of dormers</h3><p>Count the three openings on each face of the roof. The lower frames curve to a point and the upper ones form triangles.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_-_bell_tower.jpg" rel="external">Юрий Д.К., 2026</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="license">CC BY 4.0</a></small>
+    </article>
+    <article data-category="Exterior" id="photo-2">
+      <a class="shot" href="assets/photos/02-discesa-vasilevskij.jpg" aria-label="Enlarge from vasilyevsky descent"><img src="assets/photos/02-discesa-vasilevskij.jpg" width="1280" height="1124" alt="Red and white zigzags above the stone platform, seen from below." loading="lazy" decoding="async" style="object-position:50% 39%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Exterior</span><a href="confronti.html#cupola-sud" aria-label="Compare from vasilyevsky descent with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>From Vasilyevsky Descent</h3><p>The sloping approach reveals the height of the platform beneath the south dome and the curve of the apse.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Moscow_-_2025_-_Daytime_view_of_St._Basil%27s_Cathedral_from_Vasilyevsky_Spusk.jpg" rel="external">Юрий Д.К., 2025</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="license">CC BY 4.0</a></small>
+    </article>
+    <article data-category="Domes" id="photo-7">
+      <a class="shot" href="assets/photos/07-sommita-torre-centrale.jpg" aria-label="Enlarge the central spire"><img src="assets/photos/07-sommita-torre-centrale.jpg" width="995" height="1800" alt="The spire, lantern and small gold dome seen from below." loading="lazy" decoding="async" style="object-position:50% 59%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Domes</span><a href="confronti.html#tenda-centrale" aria-label="Compare the central spire with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>The central spire</h3><p>Ribbons wrap around eight straight ridges. At the top, two rings mark the transition to the lantern.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Main_dome_of_St._Basil%27s_Cathedral.jpg" rel="external">Юрий Д.К., 2026</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="license">CC BY 4.0</a></small>
+    </article>
+    <article data-category="Porches" id="photo-6">
+      <a class="shot" href="assets/photos/06-portico.jpg" aria-label="Enlarge the entrance arch"><img src="assets/photos/06-portico.jpg" width="1089" height="1800" alt="Twin arches and a pendant above the entrance in winter." loading="lazy" decoding="async" style="object-position:50% 55%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Porches</span><a href="confronti.html#revisione-generale" aria-label="Compare the entrance arch with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>The entrance arch</h3><p>Look for the pointed pendant between the two openings. A single arch frames the pair.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Moscow_-_2026_-_Entrance_to_St._Basil%27s_Cathedral_on_Vasilyevsky_Descent1.jpg" rel="external">Юрий Д.К., 2026</a> · <a href="https://creativecommons.org/licenses/by/4.0" rel="license">CC BY 4.0</a></small>
+    </article>
+    <article data-category="Exterior" id="photo-3">
+      <a class="shot" href="assets/photos/03-gallerie-e-campanile.jpg" aria-label="Enlarge the cathedral at night"><img src="assets/photos/03-gallerie-e-campanile.jpg" width="1280" height="1213" alt="The cathedral and separate bell tower lit up at night." loading="lazy" decoding="async" style="object-position:50% 48%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Exterior</span><a href="confronti.html#gallerie" aria-label="Compare the cathedral at night with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>The cathedral at night</h3><p>The illuminated arches trace the galleries between the churches. The bell tower stands to the right, across a narrow gap.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Catedral_de_San_Basilio,_Mosc%C3%BA,_Rusia,_2016-10-03,_DD_14-15_HDR.jpg" rel="external">Diego Delso, 2016</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license">CC BY-SA 4.0</a></small>
+    </article>
+    <article data-category="Bell tower" id="photo-10">
+      <a class="shot" href="assets/photos/10-campanile-dal-lato-sud.jpg" aria-label="Enlarge the south elevation"><img src="assets/photos/10-campanile-dal-lato-sud.jpg" width="1258" height="2200" alt="South face of the square base and the open belfry." loading="lazy" decoding="async" style="object-position:50% 64%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Bell tower</span><a href="confronti.html#base-campanile" aria-label="Compare the south elevation with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>The south elevation</h3><p>The square base supports an octagonal belfry. The open arches make the change in shape easy to see.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral,_Moscow_-_Bell_Tower.jpg" rel="external">Юрий Д.К., 2026</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></small>
+    </article>
+    <article data-category="Bell tower" id="photo-11">
+      <a class="shot" href="assets/photos/11-icona-del-campanile.jpg" aria-label="Enlarge the painted icon"><img src="assets/photos/11-icona-del-campanile.jpg" width="1800" height="1946" alt="A painted icon in a sculpted frame under a curved canopy." loading="lazy" decoding="async" style="object-position:50% 50%"><span><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></span></a>
+      <div class="photo-info"><span class="overline">Bell tower</span><a href="confronti.html#base-campanile" aria-label="Compare the painted icon with the model">Compare <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <h3>The painted icon</h3><p>A curved canopy shelters the icon on the south wall. This photograph also supplied the image for the 3D viewer.</p>
+      <small><a href="https://commons.wikimedia.org/wiki/File:Moscow_-_2026_-_A_facade_icon_depicting_the_miracle_of_Saint_Basil_the_Blessed.jpg" rel="external">Юрий Д.К., 2026</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></small>
+    </article>
+    </div>
+    <p class="credits">Photographs from Wikimedia Commons. The images were resized for the web. Open a photo to see the full frame, or select the photographer’s name for the original.</p>
+  </section>
+  <section class="printing" id="print-files" aria-labelledby="print-title">
+    <div class="shell">
+      <div class="section-title"><h2 id="print-title">Print files</h2><a class="text-action" href="model.html?piatto=1">Check the build plate <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div>
+      <p class="availability" id="availability" role="status"></p>
+      <div class="file-grid">
+        <article><h3>One-piece cathedral</h3><p>The full model with all eleven crosses in place. Import in millimetres at 100% scale. The STL is a single solid with 1,396,332 triangles.</p><a data-file="san-basilio.stl" download hidden><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download STL · 70 MB</a></article>
+        <article><h3>Separate crosses</h3><p>The cathedral has eleven sockets. The crosses lie flat on a second plate. See <a href="confronti.html#croci">how the crosses fit</a> for positions and clearances.</p><a data-file="san-basilio-croci-separate.zip" download hidden><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download kit · 27 MB</a></article>
+        <article><h3>Roof detail test</h3><p>Compare three relief depths before printing the cathedral. One, two and three dots mark 0.10, 0.20 and 0.30 mm. The model uses 0.10 mm.</p><a data-file="provino-portico.stl" download hidden><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>Download test STL · 6.5 MB</a></article>
+      </div>
+      <p class="print-note">The <a href="model.html">3D viewer</a> shows a lightweight preview. The 40 individual sections are cut for inspection and share the same coordinates.</p>
+      <noscript>Enable JavaScript to check download availability.</noscript>
+    </div>
+  </section>
+</main>
+<footer class="site-foot"><div class="shell foot-row"><a href="./" class="wordmark"><img src="assets/emblem.svg" width="26" height="30" alt="">STL Archive</a><span>St. Basil’s Cathedral &nbsp;·&nbsp; 1:400</span><a href="#top-of-page">Back to top <svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a></div></footer>
+<dialog id="lightbox" aria-labelledby="image-title">
+  <div class="light-head"><h2 id="image-title"></h2><button aria-label="Close photo" type="button"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14m0-14L5 19"/></svg></button></div>
+  <img class="full-photo" alt="">
+  <div class="light-foot"><div class="light-credit"></div><div class="pager"><button type="button" aria-label="Previous photo"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button><span aria-live="polite"></span><button type="button" aria-label="Next photo"><svg class="symbol" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div></div>
+</dialog>
+</body></html>

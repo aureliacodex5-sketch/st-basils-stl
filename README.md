@@ -1,9 +1,9 @@
 # St. Basil’s Cathedral in 3D
 
-[Explore the cathedral](https://aureliacodex5-sketch.github.io/st-basils-stl/) · [Exploded view](https://aureliacodex5-sketch.github.io/st-basils-stl/?vista=esploso) · [Photo comparisons and credits](https://aureliacodex5-sketch.github.io/st-basils-stl/confronti.html)
+[Photo catalogue](https://aureliacodex5-sketch.github.io/st-basils-stl/) · [3D viewer](https://aureliacodex5-sketch.github.io/st-basils-stl/model.html) · [Exploded view](https://aureliacodex5-sketch.github.io/st-basils-stl/model.html?vista=esploso) · [Model comparisons](https://aureliacodex5-sketch.github.io/st-basils-stl/confronti.html) · [Print files](https://aureliacodex5-sketch.github.io/st-basils-stl/#print-files)
 
-The interactive viewer shows a 1:400 scale reconstruction of St. Basil’s Cathedral in Moscow. Drag to orbit, zoom in on the domes, or select any of the 40 sections to inspect it in isolation. The interface and architectural notes are in Italian.
+This English-language catalogue documents a 1:400 reconstruction of St. Basil’s Cathedral in Moscow. Explore 11 reference photos, compare the architecture with successive revisions of the model, or inspect any of the 40 sections in the viewer. Drag to orbit and use the mouse wheel or pinch to zoom.
 
-The browser loads a simplified 3D preview. Part dimensions and triangle counts refer to the full-resolution geometry. Print files are hosted separately and are available through the viewer for a limited time.
+The browser loads a simplified 3D preview. Part dimensions and triangle counts refer to the full-resolution geometry. The full-resolution viewer and print files are hosted separately and available for a limited time.
 
-The site uses [Three.js](assets/vendor/THREE-LICENSE), [Inter](assets/font/OFL-inter.txt) and [Instrument Serif](assets/font/InstrumentSerif-OFL.txt). The comparison page includes photo credits and the attribution for the reference STL.
+The site uses [Three.js](assets/vendor/THREE-LICENSE), [Inter](assets/font/OFL-inter.txt) and [Instrument Serif](assets/font/InstrumentSerif-OFL.txt). Each photograph has a source link and licence in the catalogue. The comparison page also includes credits for the architectural drawings and the reference STL.

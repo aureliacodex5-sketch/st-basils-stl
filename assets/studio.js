@@ -1,3 +1,4 @@
+import {englishPart} from './parts.js';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
@@ -5,7 +6,7 @@ import {finishes,makeMaterial} from './materiali.js?v=c4f60aec';
 
 const $=id=>document.getElementById(id);
 const canvas=$('model'), stage=canvas.parentElement;
-const groups=['Torri e cappelle','Cupole e cuspidi','Gallerie e portici','Croci e puntali'];
+const groups=['Towers and chapels','Domes and spires','Galleries and porches','Crosses and finials'];
 const state={selected:'',isolated:false,spread:0,plate:true,wire:{value:false},clay:{value:false}};
 const parts=new Map(), buttons=new Map();
 const photoDetails = {
@@ -33,7 +34,7 @@ function draw(){
   frame=requestAnimationFrame(()=>{frame=0;renderer.render(scene,camera)});
 }
 function pressed(id,v){$(id).setAttribute('aria-pressed',String(v))}
-function fmt(v){return v.toLocaleString('it-IT',{maximumFractionDigits:1})}
+function fmt(v){return v.toLocaleString('en-US',{maximumFractionDigits:1})}
 function readUrl(){
   const p=new URLSearchParams(location.search);
   const fraction=p.has('separazione')?Number(p.get('separazione')):p.get('vista')==='esploso'?100:0;
@@ -54,6 +55,8 @@ function writeUrl(){
   if(state.wire.value)p.set('wireframe','1');
   if(state.clay.value)p.set('materiale','resina');
   history.replaceState(null,'',url);
+  const hd = document.querySelector('[data-file="model.html"]');
+  if (hd && hd.href) hd.search = url.search;
 }
 function fit(view=null){
   if(!ready)return;
@@ -103,18 +106,18 @@ function refresh(){
   $('spread').value=Math.round(state.spread);$('percent').value=Math.round(state.spread)+'%';
   $('isolate').disabled=!current;$('asset-download').disabled=!current;
   $('asset-download').dataset.key=current?.meta.key || '';
-  $('isolate').querySelector('span').textContent=state.isolated?'Mostra tutto':'Isola';
-  $('selected').textContent=current?.meta.title || 'Modello completo';
-  $('description').textContent=current?.meta.detail || 'Seleziona un elemento dall’elenco o dal modello.';
+  $('isolate').querySelector('span').textContent=state.isolated?'Show all':'Isolate';
+  $('selected').textContent=current?.meta.title || 'Whole model';
+  $('description').textContent=current?.meta.detail || 'Select a part in the list or on the model.';
   $('dimensions').hidden=!current;$('clear').hidden=!current;
   const cross = state.selected.startsWith('croce-');
   const detail = cross ? 'croci' : photoDetails[state.selected];
   const comparison = $('photo-compare');
   comparison.hidden = !detail;
-  comparison.textContent = cross ? 'Vedi il montaggio delle croci' : 'Confronta con la fotografia';
+  comparison.textContent = cross ? 'Cross assembly guide' : 'Compare with photo';
   if (detail) comparison.href = 'confronti.html#' + detail;
   else comparison.removeAttribute('href');
-  if(current)$('dimensions').textContent=current.meta.size.map(fmt).join(' × ')+' mm · '+current.meta.facets.toLocaleString('it-IT')+' triangoli nello STL';
+  if(current)$('dimensions').textContent=current.meta.size.map(fmt).join(' × ')+' mm · '+current.meta.facets.toLocaleString('en-US')+' STL triangles';
   updateParts();
 }
 function select(key,fromCanvas=false){
@@ -153,7 +156,7 @@ function toggleIsolation(){
   state.isolated=!state.isolated;refresh();fit();writeUrl();
 }
 function filterList(){
-  const normalize=s=>s.toLocaleLowerCase('it').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const normalize=s=>s.toLocaleLowerCase('en').normalize('NFD').replace(/[\u0300-\u036f]/g,'');
   const term=normalize($('find').value.trim());let count=0;
   for(const details of $('catalog').querySelectorAll('details')){
     let visible=0;
@@ -167,7 +170,7 @@ function filterList(){
     else if(details.dataset.prior){details.open=details.dataset.prior==='open';delete details.dataset.prior}
     count+=visible;
   }
-  $('amount').textContent=term?count+' / '+parts.size:parts.size+' parti';
+  $('amount').textContent=term?count+' / '+parts.size:parts.size+' parts';
   $('empty').hidden=count>0;
 }
 function makeList(){
@@ -176,10 +179,10 @@ function makeList(){
     const rows=[...parts.values()].filter(p=>p.meta.group===group);
     rows.sort((a,b)=>{
       const priority=k=>['torre-centrale','cuspide-centrale','croce-centrale','galleria'].includes(k)?0:1;
-      return priority(a.meta.key)-priority(b.meta.key)||a.meta.title.localeCompare(b.meta.title,'it');
+      return priority(a.meta.key)-priority(b.meta.key)||a.meta.title.localeCompare(b.meta.title,'en');
     });
     const details=document.createElement('details');details.className='group';
-    details.open=group==='Torri e cappelle';
+    details.open=group==='Towers and chapels';
     const summary=document.createElement('summary');summary.textContent=group;
     const quantity=document.createElement('span');quantity.textContent=rows.length;summary.append(quantity);details.append(summary);
     for(const {meta} of rows){
@@ -191,7 +194,7 @@ function makeList(){
     }
     target.append(details);
   }
-  const empty=document.createElement('p');empty.id='empty';empty.className='empty';empty.textContent='Nessun componente trovato.';target.append(empty);
+  const empty=document.createElement('p');empty.id='empty';empty.className='empty';empty.textContent='No matching parts.';target.append(empty);
   filterList();
 }
 function attachControls(){
@@ -286,12 +289,14 @@ function makePlate(){
   plateBounds=[];
   for(const x of [-width/2,width/2])for(const z of [-depth/2,depth/2])
     for(const y of [-1.525,0])plateBounds.push(new THREE.Vector3(x,y,z).add(plate.position));
-  $('footprint').textContent='Modello '+[size.x,size.z,size.y].map(fmt).join(' × ')+' mm';
-  $('clearance').textContent='Margine per lato · X '+fmt((width-size.x)/2)+' mm · Y '+fmt((depth-size.z)/2)+' mm';
+  $('footprint').textContent='Model '+[size.x,size.z,size.y].map(fmt).join(' × ')+' mm';
+  $('clearance').textContent='Clearance per side · X '+fmt((width-size.x)/2)+' mm · Y '+fmt((depth-size.z)/2)+' mm';
 }
 async function load(){
-  const response=await fetch(new URL('./preview.glb.gz',import.meta.url));
-  if(!response.ok)throw Error('Modello indisponibile');
+  const full = document.documentElement.hasAttribute('data-full-resolution');
+  const file = full ? './cattedrale.glb.gz' : './preview.glb.gz';
+  const response=await fetch(new URL(file,import.meta.url));
+  if(!response.ok)throw Error('Model unavailable');
   const compressed=await response.arrayBuffer();
   const magic=new Uint8Array(compressed,0,2);
   const binary=magic[0]===31&&magic[1]===139?
@@ -299,7 +304,7 @@ async function load(){
   const gltf=await new GLTFLoader().parseAsync(binary,'');
   gltf.scene.traverse(o=>{
     if(!o.isMesh)return;
-    const meta=o.userData, geo=o.geometry.toNonIndexed();o.geometry.dispose();
+    const meta=englishPart(o.userData), geo=o.geometry.toNonIndexed();o.geometry.dispose();
     geo.computeBoundingBox();geo.computeBoundingSphere();const b=geo.boundingBox;
     const material=makeMaterial({...meta,low:b.min.y*.4,high:b.max.y*.4},state);
     const mesh=new THREE.Mesh(geo,material);
@@ -322,5 +327,5 @@ async function load(){
 $('info').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();
 $('about').addEventListener('click',e=>{if(e.target===$('about') && !e.target.matches(':hover'))$('about').close()});
 try{setup();await load()}catch(error){
-  console.error(error);$('status').textContent='Il visore 3D non si è avviato. Ricarica la pagina con WebGL attivo oppure apri i confronti fotografici.';
+  console.error(error);$('status').textContent='The 3D viewer could not start. Enable WebGL and reload, or open Comparisons to see the model.';
 }
