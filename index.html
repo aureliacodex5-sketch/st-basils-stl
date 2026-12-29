@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>San Basilio · Modello 3D interattivo in scala 1:400</title>
+  <link rel="canonical" href="https://aureliacodex5-sketch.github.io/st-basils-stl/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="St. Basil’s Cathedral · Interactive 3D model">
+  <meta property="og:description" content="Explore the cathedral at 1:400 scale, separate 40 sections and compare the domes with reference photos.">
+  <meta property="og:image" content="https://aureliacodex5-sketch.github.io/st-basils-stl/assets/anteprima.webp">
+  <meta property="og:url" content="https://aureliacodex5-sketch.github.io/st-basils-stl/">
+  <meta name="description" content="Esplora la cattedrale di San Basilio in scala 1:400. Isola torri e cupole, controlla il wireframe e apri il modello esploso.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="assets/studio.css?v=c4f60aec">
+  <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+  <script type="module" src="assets/studio.js?v=c4f60aec"></script>
+  <script type="module" src="assets/downloads.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2.8 9 5v8.4l-9 5-9-5V7.8z M3.3 7.9 12 13l8.7-5.1M12 13v8"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z M3 12l9 5 9-5M3 16l9 5 9-5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+    <symbol id="i-fit" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="m12 3 9 16H3z M7.5 11h9M7.5 11l4.5 8 4.5-8M12 3v0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3"/><path d="m15.4 15.4 5 5"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+    <symbol id="i-isola" viewBox="0 0 24 24"><path d="M9 3H4v5m11-5h5v5M4 16v5h5m6 0h5v-5m-8-9 4.5 2.5v5L12 17l-4.5-2.5v-5z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="2.7"/></symbol>
+    <symbol id="i-top" viewBox="0 0 24 24"><path d="m12 12 8.5 4.8-8.5 4.5-8.5-4.5zM12 2v7m-3-3 3 3 3-3"/></symbol>
+    <symbol id="i-wire" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10m-9-5 9-15 9 15"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 24 24"><path d="M4.6 9.3c1.7-1.6 4.4-2.5 7.4-2.5 5 0 9 2.3 9 5.2s-4 5.2-9 5.2-9-2.3-9-5.2m1.5-6v3.8H8"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+  </svg>
+  <main>
+    <header class="masthead">
+      <div><h1>San Basilio</h1>
+        <p class="location"><svg><use href="#i-pin"/></svg>Piazza Rossa, Mosca<span class="meta-sep"></span>Scala 1:400</p>
+      </div>
+      <nav class="masthead-actions" aria-label="Modello ad alta risoluzione e file di stampa">
+        <a class="compare-main" data-file="./" hidden target="_blank" rel="noopener noreferrer">Alta risoluzione ↗</a>
+        <a class="compare-main" data-file="san-basilio-croci-separate.zip" hidden download referrerpolicy="no-referrer">Kit con croci separate</a>
+        <a class="download-main" data-file="san-basilio.stl" hidden download referrerpolicy="no-referrer"><svg><use href="#i-down"/></svg>Scarica STL completo</a>
+      </nav>
+      <p class="availability" id="availability"></p>
+    </header>
+    <nav class="review-links" aria-label="Confronti del modello">
+      <span>Confronti</span>
+      <a href="confronti.html#base-campanile">Basamento e cella del campanile</a>
+      <a href="confronti.html#campanile">Abbaini del campanile · prima e dopo</a>
+      <a href="confronti.html#revisione-generale">Revisione d’insieme</a>
+      <a href="confronti.html#tenda-centrale">Torre centrale · prima e dopo</a>
+      <a href="confronti.html#cupola-sud">Cupola sud · foto e revisioni</a>
+      <a href="confronti.html#stl-scaricato">Il nostro STL e quello scaricato</a>
+      <a href="confronti.html#croci">Montaggio delle croci</a>
+    </nav>
+    <div class="workspace">
+      <section class="viewer" aria-label="Visore 3D">
+        <div class="bar">
+          <div class="segmented" aria-label="Configurazione">
+            <button type="button" id="montato" aria-pressed="true" disabled><svg><use href="#i-cube"/></svg>Montato</button>
+            <button type="button" id="esploso" aria-pressed="false" disabled><svg><use href="#i-layers"/></svg>Esploso</button>
+          </div>
+          <div class="tools">
+            <button type="button" id="plate" aria-label="Piatto di stampa" aria-pressed="true" disabled>Piatto</button>
+            <button type="button" id="wire" aria-pressed="false" disabled><svg><use href="#i-wire"/></svg>Wireframe</button>
+            <button type="button" id="top" title="Vista dall’alto" aria-label="Vista dall’alto" disabled><svg><use href="#i-top"/></svg></button>
+            <button type="button" id="fit" title="Inquadra" aria-label="Inquadra" disabled><svg><use href="#i-fit"/></svg></button>
+          </div>
+        </div>
+        <div class="stage">
+          <img class="poster" id="poster" src="assets/anteprima.webp?v=c4f60aec" alt="Vista da sud-est della cattedrale" width="650" height="650">
+          <canvas id="model" tabindex="0" aria-label="Cattedrale in 3D. Frecce per ruotare, più e meno per lo zoom."></canvas>
+          <div id="status" role="status">Caricamento del modello…</div>
+          <div class="stage-bottom">
+            <div class="appearance" aria-label="Aspetto del modello"><button id="colori" aria-pressed="true" title="Colorazione indicativa per riconoscere le parti" disabled><i class="swatch color"></i>Colori</button><button id="resina" aria-pressed="false" disabled><i class="swatch clay"></i>Resina</button></div>
+            <div class="zoom"><button id="minus" aria-label="Riduci zoom" disabled>−</button><button id="plus" aria-label="Aumenta zoom" disabled>+</button></div>
+          </div>
+        </div>
+        <div class="plate-readout" id="plate-readout" hidden>
+          <div><strong>Saturn 4 Ultra 16K</strong><span>211,68 × 118,37 mm · griglia 10 mm</span></div>
+          <div><strong id="footprint"></strong><span id="clearance"></span></div>
+        </div>
+        <div class="view-footer"><span><svg><use href="#i-turn"/></svg>Trascina per ruotare · Tocca per selezionare</span><button id="info" type="button" aria-label="Informazioni sul modello"><svg><use href="#i-info"/></svg><span>Modello</span></button></div>
+      </section>
+      <aside class="inspector" aria-label="Ispezione dei componenti">
+        <div class="inspect-head"><h2>Componenti</h2><span id="amount" class="count"></span></div>
+        <label class="sr" for="find">Cerca un componente</label><div class="search"><svg><use href="#i-search"/></svg><input id="find" type="search" placeholder="Cerca un componente" disabled></div>
+        <div id="catalog" aria-label="Elenco dei componenti"></div>
+        <section class="selection" aria-live="polite">
+          <div class="selection-top"><h3 id="selected">Modello completo</h3><button id="clear" title="Deseleziona" aria-label="Deseleziona" hidden>×</button></div>
+          <p id="description">Seleziona un elemento dall’elenco o dal modello.</p>
+          <p id="dimensions" hidden></p>
+          <a id="photo-compare" hidden>Confronta con la fotografia</a>
+          <div class="part-actions"><button type="button" id="isolate" aria-pressed="false" disabled><svg><use href="#i-isola"/></svg><span>Isola</span></button>
+          <button type="button" id="asset-download" disabled><svg><use href="#i-down"/></svg>STL componente</button></div>
+        </section>
+        <div class="separation"><label for="spread">Separazione <output id="percent" for="spread">0%</output></label><input id="spread" type="range" min="0" max="100" step="1" value="0" disabled></div>
+      </aside>
+    </div>
+    <dialog id="about"><div class="dialog-head"><h2>Modello in scala 1:400</h2><button id="close" aria-label="Chiudi">×</button></div><p>La cattedrale misura 120,3 × 104,3 × 147,5 mm. Lo STL completo è un monoblocco di 1.396.332 triangoli.</p><p>Il visore usa un’anteprima alleggerita in 40 sezioni. Le misure e i conteggi dei triangoli si riferiscono ai file originali. I colori sono indicativi. La veduta a colori comprende il dipinto sulla parete sud del campanile. <a href="confronti.html#base-campanile">Fotografia e crediti</a>. Gli STL sono monocromatici e i componenti hanno superfici di taglio piane.</p><p>Il piatto mostra l’area utile con il modello verticale, centrato e privo di supporti. L’altezza utile è 220 mm. <a href="https://global.elegoo.com/products/saturn-4-ultra-16k-10inch-monochrome-lcd-resin-3d-printer">Specifiche ELEGOO</a></p><p>Nel kit da montare, il corpo ha undici sedi. Le undici croci sono già distese su un piatto separato.</p><a data-file="san-basilio.stl" hidden download referrerpolicy="no-referrer">Scarica il monoblocco</a> <a data-file="san-basilio-croci-separate.zip" hidden download referrerpolicy="no-referrer">Scarica il kit</a></dialog>
+    <noscript>Attiva JavaScript per esplorare i componenti e vedere i download disponibili.</noscript>
+  </main>
+</body>
+</html>

@@ -1,0 +1,99 @@
+.reference {max-width: 1380px; padding-top: 20px; padding-bottom: 60px}
+.reference a {color: var(--green); text-underline-offset: .17em}
+.ref-header, .ref-header nav, .detail-title, .subjects {display: flex; align-items: center}
+.ref-header {justify-content: space-between; gap: 16px; padding-bottom: 15px; border-bottom: 1px solid var(--line)}
+.ref-header .brand {font: 400 1.8rem/1 "Instrument Serif", Georgia, serif; text-decoration: none; color: var(--ink)}
+.ref-header nav {gap: 17px; font-size: .85rem}
+.ref-button {padding: 7px 12px; border: 1px solid var(--line); background: var(--card); border-radius: 5px; text-decoration: none}
+.ref-intro {display: grid; grid-template-columns: 1fr minmax(270px, 460px); gap: 24px; align-items: end; padding: 27px 0 23px}
+.ref-intro h1 {font-size: clamp(52px, 5.2vw, 75px)}
+.ref-intro p, .sources > p {color: var(--muted); font-size: .93rem}
+.subjects {flex-wrap: wrap; gap: 7px; padding: 0 0 20px}
+.subjects a {border: 1px solid #bec9bb; padding: 6px 12px; border-radius: 20px; font-size: .85rem; text-decoration: none}
+.subjects a:hover, .ref-button:hover {background: var(--pale)}
+.subjects a[aria-current] {background: var(--green); border-color: var(--green); color: white}
+.comparison {background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: clamp(14px, 2.2vw, 30px); scroll-margin-top: 14px}
+.comparison + .comparison {margin-top: 15px}
+.enhanced .comparison {margin: 0}
+.detail-title {justify-content: space-between; gap: 14px; align-items: baseline; margin-bottom: 14px}
+.reference h2 {font: 400 clamp(31px, 3.2vw, 45px)/1.07 "Instrument Serif", Georgia, serif; letter-spacing: -.025em}
+.view-part, .original {font-size: .85rem; font-weight: bold}
+.view-part {flex-shrink: 0}
+.pair {display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(9px, 1.7vw, 24px)}
+.pair figure {margin: 0; min-width: 0}
+.pair figcaption {margin: 0 0 6px; font-size: .82rem; font-weight: bold; color: var(--muted)}
+.plate-image {display: grid; place-items: center; border: 1px solid var(--line); border-radius: 5px; overflow: hidden; background: #f0efe9; cursor: zoom-in}
+.plate-image img {display: block; width: 100%; height: clamp(265px, 44vh, 515px); object-fit: contain}
+.credit {margin-top: 6px; font-size: .74rem; color: var(--muted)}
+.observation {max-width: 90ch; margin: 18px 0 5px; font-size: .96rem}
+.sources {margin-top: 37px; scroll-margin-top: 18px}
+.sources > p {margin: 7px 0 19px}
+.source-grid {display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 20px; padding: 0; margin: 0; list-style: none}
+.source-grid li {display: flex; align-items: center; gap: 12px; padding: 11px 0; border-top: 1px solid var(--line)}
+.source-photo {display: grid; place-items: center; background: #e8e9df; width: 66px; height: 63px; flex: none; border-radius: 3px; overflow: hidden}
+.source-photo img {width: 100%; height: 100%; object-fit: contain}
+.source-title {font-weight: bold; font-size: .91rem}
+.source-grid p {color: var(--muted); margin: 3px 0 0; font-size: .75rem}
+@media (max-width: 820px) {
+  .source-grid {grid-template-columns: repeat(2, minmax(0, 1fr))}
+}
+@media (max-width: 640px) {
+  .reference {padding: 14px 12px 30px}
+  .ref-header {padding-bottom: 12px; gap: 7px}
+  .ref-header nav {gap: 10px; font-size: .77rem}
+  .ref-header .brand {font-size: 1.5rem}
+  .ref-intro {display: block; padding: 19px 0 15px}
+  .ref-intro p {font-size: .85rem; margin-top: 8px}
+  .subjects {gap: 6px; padding-bottom: 15px}
+  .subjects a {padding: 6px 9px; font-size: .77rem}
+  .comparison {padding: 12px}
+  .detail-title {display: block}
+  .view-part {display: inline-block; margin-top: 6px}
+  .plate-image img {height: clamp(150px, 50vw, 265px)}
+  .credit {font-size: .68rem}
+  .observation {margin-top: 13px; font-size: .87rem}
+  .sources {margin-top: 27px}
+  .source-grid {grid-template-columns: 1fr}
+}
+
+.model-caption {display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 6px}
+.version-link {font-weight: normal}
+.coupon {display: inline-block; margin-left: 1.1em}
+@media (max-width: 640px) {
+  .model-caption {font-size: .73rem}
+  .coupon {display: block; margin: .5em 0 0}
+}
+
+.triple {grid-template-columns: repeat(3, minmax(0, 1fr))}
+.triple .plate-image img {height: auto; aspect-ratio: 941 / 982}
+.method {margin: 0 0 16px; max-width: 82ch; color: var(--muted); font-size: .9rem}
+.model-pair {border-top: 1px solid var(--line)}
+.model-pair summary {padding: 12px 0; cursor: pointer; color: var(--green); font-weight: 700}
+.model-pair .observation {margin: 10px 0 20px}
+.attribution {margin-top: 15px}
+.plate-key {display: grid; grid-template-columns: auto 1fr; gap: 5px 11px; margin: 11px 0 0; font-size: .82rem}
+.plate-key dt {font-weight: 700}
+.plate-key dd {margin: 0}
+.joint-views {display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0}
+.joint-views a {padding: 5px 9px; font-size: .82rem; border: 1px solid var(--line); border-radius: 5px; text-decoration: none}
+.joint-views a[aria-current] {background: var(--green); color: white; border-color: var(--green)}
+@media (max-width: 640px) {
+  .triple {grid-template-columns: repeat(2, minmax(0, 1fr))}
+  .triple figure:first-child {grid-column: 1 / -1}
+  .triple figure:first-child img {height: clamp(155px, 51vw, 270px)}
+  .kit-pair {grid-template-columns: 1fr; row-gap: 22px}
+  .kit-pair .plate-image img {height: clamp(225px, 65vw, 340px)}
+}
+
+.tower-overview .plate-image img {aspect-ratio: 882 / 1174}
+.tower-detail-title {margin: 1.5rem 0 .75rem; font-size: 1.1rem}
+.tower-detail .plate-image img {height: auto; aspect-ratio: 830 / 525}
+
+.roof-section {margin: 1.25rem 0 0; max-width: 880px}
+.roof-section figcaption {margin: 0 0 .45rem; color: var(--muted); font-weight: bold; font-size: .85rem}
+.roof-section img {display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 5px}
+
+.dormer-comparison .plate-image img {aspect-ratio: 664 / 1019}
+
+.bell-base .plate-image img{aspect-ratio:820/920;object-fit:contain}
+.bell-icon .plate-image img{height:auto;aspect-ratio:820/860;object-fit:contain}

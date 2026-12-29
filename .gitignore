@@ -1,0 +1,12 @@
+*.stl
+*.STL
+*.zip
+*.mp4
+*.mov
+*.webm
+*.glb
+*.glb.gz
+!assets/preview.glb.gz
+*.py
+*.pyc
+.DS_Store
