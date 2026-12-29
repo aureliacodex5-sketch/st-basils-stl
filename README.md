@@ -7,3 +7,7 @@ This English-language catalogue documents a 1:400 reconstruction of St. Basil’
 The browser loads a simplified 3D preview. Part dimensions and triangle counts refer to the full-resolution geometry. The full-resolution viewer and print files are hosted separately and available for a limited time.
 
 The site uses [Three.js](assets/vendor/THREE-LICENSE), [Inter](assets/font/OFL-inter.txt) and [Instrument Serif](assets/font/InstrumentSerif-OFL.txt). Each photograph has a source link and licence in the catalogue. The comparison page also includes credits for the architectural drawings and the reference STL.
+
+## Web analytics
+
+The three GitHub Pages documents use the Cloudflare Web Analytics site for `aureliacodex5-sketch.github.io`. Filter paths by `/st-basils-stl/` to separate this catalogue from other projects on the same host. Changing the selected part or comparison within a page does not create another page view. Download counts are outside this report.
