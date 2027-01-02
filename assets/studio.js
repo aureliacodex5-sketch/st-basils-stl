@@ -327,5 +327,12 @@ async function load(){
 $('info').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();
 $('about').addEventListener('click',e=>{if(e.target===$('about') && !e.target.matches(':hover'))$('about').close()});
 try{setup();await load()}catch(error){
-  console.error(error);$('status').textContent='The 3D viewer could not start. Enable WebGL and reload, or open Comparisons to see the model.';
+  console.warn('Detailed 3D viewer unavailable', error);
+  const preview=document.createElement('a');
+  const target=new URL(document.querySelector('.wordmark').href);
+  target.hash='san-basilio';
+  preview.href=target.href;
+  preview.textContent='Rotate the lightweight 3D preview';
+  preview.style.textDecoration='underline';
+  $('status').replaceChildren('The detailed viewer requires WebGL. ',preview);
 }

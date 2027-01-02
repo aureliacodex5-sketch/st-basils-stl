@@ -1,3 +1,10 @@
+// The standalone site is in English. Respect the language of a visit from the collection.
+try {
+  if (sessionStorage.getItem('stl3design.language') === 'it') {
+    for (const link of document.querySelectorAll('.wordmark')) link.search = '';
+  }
+} catch {}
+
 const toggle = document.querySelector('.menu-button');
 const menu = document.getElementById('primary');
 const closeMenu = () => toggle.setAttribute('aria-expanded', 'false');
