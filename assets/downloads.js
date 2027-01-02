@@ -4,7 +4,7 @@ const expiry = new Date('2027-01-28T06:58:13Z');
 const links = document.querySelectorAll('[data-file]');
 const part = document.getElementById('asset-download');
 const status = document.getElementById('availability');
-const end = expiry.toLocaleString('en-GB', {
+const end = expiry.toLocaleString(STLlang.text('en-GB','it-IT'), {
   timeZone: 'UTC', day: 'numeric', month: 'long', year: 'numeric',
   hour: '2-digit', minute: '2-digit'
 });
@@ -20,7 +20,10 @@ function updateLinks() {
     link.hidden = !available;
     if (available) {
       const url = new URL(link.dataset.file, base);
-      if (link.dataset.file === 'model.html') url.search = location.search;
+      if (link.dataset.file === 'model.html') {
+        url.search = location.search;
+        url.searchParams.set('lang', STLlang.current);
+      }
       link.href = url.href;
     }
     else link.removeAttribute('href');
@@ -28,8 +31,8 @@ function updateLinks() {
   if (part) part.hidden = !available;
   if (status) {
     status.textContent = available
-      ? 'Print files available until ' + end + ' UTC'
-      : 'The download period has ended. You can still explore all 40 parts in the 3D viewer.';
+      ? STLlang.text("Print files available until ","File di stampa disponibili fino al ") + end + ' UTC'
+      : STLlang.text("The download period has ended. You can still explore all 40 parts in the 3D viewer.","Il periodo per il download è terminato. Puoi ancora esplorare i 40 pezzi nel visore 3D.");
   }
   clearTimeout(timer);
   if (available) timer = setTimeout(updateLinks, Math.min(expiry.getTime() - Date.now(), 86400000));

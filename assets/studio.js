@@ -1,4 +1,4 @@
-import {englishPart} from './parts.js';
+import {localizedPart} from './parts.js?v=lng1';
 import * as THREE from 'three';
 import {OrbitControls} from './vendor/OrbitControls.js';
 import {GLTFLoader} from './vendor/loaders/GLTFLoader.js';
@@ -6,7 +6,7 @@ import {finishes,makeMaterial} from './materiali.js?v=c4f60aec';
 
 const $=id=>document.getElementById(id);
 const canvas=$('model'), stage=canvas.parentElement;
-const groups=['Towers and chapels','Domes and spires','Galleries and porches','Crosses and finials'];
+const groups=[STLlang.text("Towers and chapels","Torri e cappelle"),STLlang.text("Domes and spires","Cupole e cuspidi"),STLlang.text("Galleries and porches","Gallerie e portici"),STLlang.text("Crosses and finials","Croci e coronamenti")];
 const state={selected:'',isolated:false,spread:0,plate:true,wire:{value:false},clay:{value:false}};
 const parts=new Map(), buttons=new Map();
 const photoDetails = {
@@ -34,7 +34,7 @@ function draw(){
   frame=requestAnimationFrame(()=>{frame=0;renderer.render(scene,camera)});
 }
 function pressed(id,v){$(id).setAttribute('aria-pressed',String(v))}
-function fmt(v){return v.toLocaleString('en-US',{maximumFractionDigits:1})}
+function fmt(v){return v.toLocaleString(STLlang.current,{maximumFractionDigits:1})}
 function readUrl(){
   const p=new URLSearchParams(location.search);
   const fraction=p.has('separazione')?Number(p.get('separazione')):p.get('vista')==='esploso'?100:0;
@@ -56,7 +56,12 @@ function writeUrl(){
   if(state.clay.value)p.set('materiale','resina');
   history.replaceState(null,'',url);
   const hd = document.querySelector('[data-file="model.html"]');
-  if (hd && hd.href) hd.search = url.search;
+  if (hd && hd.href) {
+    const target = new URL(hd.href);
+    target.search = url.search;
+    target.searchParams.set('lang', STLlang.current);
+    hd.href = target.href;
+  }
 }
 function fit(view=null){
   if(!ready)return;
@@ -106,18 +111,18 @@ function refresh(){
   $('spread').value=Math.round(state.spread);$('percent').value=Math.round(state.spread)+'%';
   $('isolate').disabled=!current;$('asset-download').disabled=!current;
   $('asset-download').dataset.key=current?.meta.key || '';
-  $('isolate').querySelector('span').textContent=state.isolated?'Show all':'Isolate';
-  $('selected').textContent=current?.meta.title || 'Whole model';
-  $('description').textContent=current?.meta.detail || 'Select a part in the list or on the model.';
+  $('isolate').querySelector('span').textContent=state.isolated?STLlang.text("Show all","Mostra tutto"):STLlang.text("Isolate","Isola");
+  $('selected').textContent=current?.meta.title || STLlang.text("Whole model","Modello completo");
+  $('description').textContent=current?.meta.detail || STLlang.text("Select a part in the list or on the model.","Scegli un pezzo nell’elenco o sul modello.");
   $('dimensions').hidden=!current;$('clear').hidden=!current;
   const cross = state.selected.startsWith('croce-');
   const detail = cross ? 'croci' : photoDetails[state.selected];
   const comparison = $('photo-compare');
   comparison.hidden = !detail;
-  comparison.textContent = cross ? 'Cross assembly guide' : 'Compare with photo';
+  comparison.textContent = cross ? STLlang.text("Cross assembly guide","Montaggio delle croci") : STLlang.text("Compare with photo","Confronta con la foto");
   if (detail) comparison.href = 'confronti.html#' + detail;
   else comparison.removeAttribute('href');
-  if(current)$('dimensions').textContent=current.meta.size.map(fmt).join(' × ')+' mm · '+current.meta.facets.toLocaleString('en-US')+' STL triangles';
+  if(current)$('dimensions').textContent=current.meta.size.map(fmt).join(' × ')+' mm · '+current.meta.facets.toLocaleString(STLlang.current)+STLlang.text(" STL triangles"," triangoli STL");
   updateParts();
 }
 function select(key,fromCanvas=false){
@@ -170,7 +175,7 @@ function filterList(){
     else if(details.dataset.prior){details.open=details.dataset.prior==='open';delete details.dataset.prior}
     count+=visible;
   }
-  $('amount').textContent=term?count+' / '+parts.size:parts.size+' parts';
+  $('amount').textContent=term?count+' / '+parts.size:parts.size+STLlang.text(" parts"," pezzi");
   $('empty').hidden=count>0;
 }
 function makeList(){
@@ -179,10 +184,10 @@ function makeList(){
     const rows=[...parts.values()].filter(p=>p.meta.group===group);
     rows.sort((a,b)=>{
       const priority=k=>['torre-centrale','cuspide-centrale','croce-centrale','galleria'].includes(k)?0:1;
-      return priority(a.meta.key)-priority(b.meta.key)||a.meta.title.localeCompare(b.meta.title,'en');
+      return priority(a.meta.key)-priority(b.meta.key)||a.meta.title.localeCompare(b.meta.title,STLlang.current);
     });
     const details=document.createElement('details');details.className='group';
-    details.open=group==='Towers and chapels';
+    details.open=group===STLlang.text("Towers and chapels","Torri e cappelle");
     const summary=document.createElement('summary');summary.textContent=group;
     const quantity=document.createElement('span');quantity.textContent=rows.length;summary.append(quantity);details.append(summary);
     for(const {meta} of rows){
@@ -194,7 +199,7 @@ function makeList(){
     }
     target.append(details);
   }
-  const empty=document.createElement('p');empty.id='empty';empty.className='empty';empty.textContent='No matching parts.';target.append(empty);
+  const empty=document.createElement('p');empty.id='empty';empty.className='empty';empty.textContent=STLlang.text("No matching parts.","Nessun pezzo trovato.");target.append(empty);
   filterList();
 }
 function attachControls(){
@@ -289,8 +294,8 @@ function makePlate(){
   plateBounds=[];
   for(const x of [-width/2,width/2])for(const z of [-depth/2,depth/2])
     for(const y of [-1.525,0])plateBounds.push(new THREE.Vector3(x,y,z).add(plate.position));
-  $('footprint').textContent='Model '+[size.x,size.z,size.y].map(fmt).join(' × ')+' mm';
-  $('clearance').textContent='Clearance per side · X '+fmt((width-size.x)/2)+' mm · Y '+fmt((depth-size.z)/2)+' mm';
+  $('footprint').textContent=STLlang.text("Model ","Modello ")+[size.x,size.z,size.y].map(fmt).join(' × ')+' mm';
+  $('clearance').textContent=STLlang.text("Clearance per side · X ","Margine per lato · X ")+fmt((width-size.x)/2)+' mm · Y '+fmt((depth-size.z)/2)+' mm';
 }
 async function load(){
   const full = document.documentElement.hasAttribute('data-full-resolution');
@@ -304,7 +309,7 @@ async function load(){
   const gltf=await new GLTFLoader().parseAsync(binary,'');
   gltf.scene.traverse(o=>{
     if(!o.isMesh)return;
-    const meta=englishPart(o.userData), geo=o.geometry.toNonIndexed();o.geometry.dispose();
+    const meta=localizedPart(o.userData), geo=o.geometry.toNonIndexed();o.geometry.dispose();
     geo.computeBoundingBox();geo.computeBoundingSphere();const b=geo.boundingBox;
     const material=makeMaterial({...meta,low:b.min.y*.4,high:b.max.y*.4},state);
     const mesh=new THREE.Mesh(geo,material);
@@ -332,7 +337,7 @@ try{setup();await load()}catch(error){
   const target=new URL(document.querySelector('.wordmark').href);
   target.hash='san-basilio';
   preview.href=target.href;
-  preview.textContent='Rotate the lightweight 3D preview';
+  preview.textContent=STLlang.text("Rotate the lightweight 3D preview","Ruota l’anteprima 3D leggera");
   preview.style.textDecoration='underline';
-  $('status').replaceChildren('The detailed viewer requires WebGL. ',preview);
+  $('status').replaceChildren(STLlang.text("The detailed viewer requires WebGL. ","Il visore dettagliato richiede WebGL. "),preview);
 }

@@ -14,7 +14,7 @@ function filter(category) {
     card.hidden = category !== 'All' && card.dataset.category !== category;
     return !card.hidden;
   });
-  document.querySelector('.tally').textContent = active.length + ' photos';
+  document.querySelector('.tally').textContent = active.length + STLlang.text(" photos"," foto");
 }
 
 function show(index) {
